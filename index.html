@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PDF Tools">
+  <meta name="theme-color" content="#faf9f5">
+  <title>PDF Tools</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #faf9f5; --surface: #ffffff; --sunken: #f0eee6; --text: #1f1e1d; --subtext: #73726c; --faint: #a3a29b;
+      --line: #e6e3da; --accent: #b97632; --accent-press: #9a5f25; --accent-soft: #f6eadb; --danger: #b4432f; --ok: #3d7a4a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1a1f26; --surface: #222831; --sunken: #2a313b; --text: #ecebe6; --subtext: #a8a69e; --faint: #6f6d66;
+        --line: #353d48; --accent: #e0a15a; --accent-press: #c98741; --accent-soft: #3a2f22; --danger: #e0705a; --ok: #62ad72;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { background: var(--bg); }
+    body {
+      color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic",
+        "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased; font-size: 16px; line-height: 1.55;
+      padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px calc(env(safe-area-inset-bottom, 0px) + 16px);
+      max-width: 760px; margin: 0 auto;
+    }
+    :lang(ko) { word-break: keep-all; }
+    .hidden { display: none !important; }
+    header { display: flex; align-items: center; gap: 10px; padding: 4px 0 14px; }
+    header img { width: 28px; height: 28px; border-radius: 6px; }
+    header h1 { font-size: 18px; font-weight: 600; white-space: nowrap; }
+    header select { margin-left: auto; }
+    select, .btn2 { font: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px;
+      background: var(--surface); color: var(--text); cursor: pointer; }
+    .lead { color: var(--subtext); margin-bottom: 14px; white-space: pre-line; text-wrap: balance; }
+    #drop { display: block; border: 2px dashed var(--line); border-radius: 16px; padding: 34px 16px; text-align: center;
+      background: var(--surface); cursor: pointer; transition: border-color .15s, background .15s; }
+    #drop.over { border-color: var(--accent); background: var(--accent-soft); }
+    #drop strong { display: block; font-size: 17px; margin-bottom: 4px; }
+    #drop span { color: var(--subtext); font-size: 14px; }
+    #file { display: none; }
+    .opts { display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; align-items: center; margin: 18px 0;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+    .opts label.k { color: var(--subtext); font-size: 14px; }
+    .opts .row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .seg { justify-self: start; display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; flex-wrap: wrap; }
+    .seg button { font: inherit; font-size: 14px; border: 0; padding: 7px 12px; background: var(--surface); color: var(--text); cursor: pointer; }
+    .seg button + button { border-left: 1px solid var(--line); }
+    .seg button.on { background: var(--accent-soft); color: var(--accent-press); font-weight: 600; }
+    .check { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+    .hint { grid-column: 1 / -1; color: var(--faint); font-size: 13px; white-space: pre-line; }
+    @media (max-width: 480px) { .opts { grid-template-columns: 1fr; gap: 6px; } .opts label.k { margin-top: 6px; } }
+    .btn { font: inherit; font-weight: 600; border: 0; border-radius: 12px; padding: 12px 22px; background: var(--accent); color: #fff; cursor: pointer; width: 100%; }
+    .btn:active { background: var(--accent-press); }
+    .btn:disabled { opacity: .5; cursor: default; }
+    #list { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+    #list li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+      display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+    #list .name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #list .info { grid-column: 1; color: var(--subtext); font-size: 13px; }
+    #list .info.err { color: var(--danger); }
+    #list .info b { color: var(--ok); }
+    #list .act { grid-row: 1 / span 2; grid-column: 2; display: flex; gap: 6px; }
+    #list a.dl { font-size: 14px; font-weight: 600; color: #fff; background: var(--accent); border-radius: 10px; padding: 6px 12px; text-decoration: none; }
+    #list .x { font-size: 13px; color: var(--faint); background: none; border: 0; cursor: pointer; }
+    progress { grid-column: 1 / -1; width: 100%; height: 6px; accent-color: var(--accent); }
+    #all { margin-top: 10px; }
+    footer { margin-top: 26px; color: var(--faint); font-size: 13px; text-align: center; white-space: pre-line; }
+    footer a { color: inherit; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="icons/icon.svg" alt="">
+    <h1 data-t="title">PDF Tools</h1>
+    <select id="ui" aria-label="Language">
+      <option value="en">English</option><option value="ko">한국어</option><option value="zh">中文</option>
+    </select>
+  </header>
+
+  <p class="lead" data-t="lead"></p>
+
+  <label id="drop" for="file">
+    <strong data-t="drop"></strong>
+    <span data-t="dropSub"></span>
+  </label>
+  <input id="file" type="file" accept="application/pdf,.pdf" multiple>
+
+  <div class="opts">
+    <label class="k" data-t="size"></label>
+    <div class="seg" id="optSize">
+      <button data-v="a4">A4</button><button data-v="letter">US Letter</button><button data-v="keep" data-t="keep"></button>
+    </div>
+    <label class="k" data-t="compress"></label>
+    <div class="seg" id="optQ">
+      <button data-v="std" data-t="qStd"></button><button data-v="small" data-t="qSmall"></button><button data-v="off" data-t="qOff"></button>
+    </div>
+    <span></span>
+    <label class="check"><input type="checkbox" id="optGray"> <span data-t="gray"></span></label>
+    <p class="hint" data-t="hint"></p>
+  </div>
+
+  <button class="btn" id="go" disabled data-t="go"></button>
+  <ul id="list"></ul>
+  <button class="btn2 hidden" id="all" data-t="all"></button>
+
+  <footer><span data-t="foot"></span>
+<a href="https://github.com/tektones/pdf-tools">GitHub</a> · <a href="https://tektones.github.io">tektones</a></footer>
+
+  <script src="i18n.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
