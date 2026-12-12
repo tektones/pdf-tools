@@ -64,7 +64,7 @@ function renderItem(it) {
   if (it.state === 'wait') {
     info.textContent = `${fmtSize(it.file.size)} · ${t('waiting')}`;
     const x = Object.assign(document.createElement('button'), { className: 'x', textContent: t('remove') });
-    x.onclick = () => { items.splice(items.indexOf(it), 1); li.remove(); $('#go').disabled = !items.some(i => i.state === 'wait'); };
+    x.onclick = () => { items.splice(items.indexOf(it), 1); li.remove(); $('#go').disabled = !items.some(i => i.state === 'wait'); $('#zone').classList.toggle('has', items.length > 0); };
     act.append(x);
   } else if (it.state === 'run') {
     info.textContent = it.msg || t('reading');
@@ -84,13 +84,15 @@ function renderItem(it) {
     const p = document.createElement('progress'); p.max = 1; p.value = it.progress || 0; li.append(p);
   }
   $('#all').classList.toggle('hidden', items.filter(i => i.url).length < 2);
+  $('#zone').classList.toggle('has', items.length > 0);
 }
 
 function fmtSize(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
 
-const drop = $('#drop');
+const drop = $('#zone');
 ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
-['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('dragleave', e => { if (!drop.contains(e.relatedTarget)) drop.classList.remove('over'); });
+drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); });
 drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
 document.addEventListener('dragover', e => e.preventDefault());
 document.addEventListener('drop', e => { e.preventDefault(); if (!drop.contains(e.target)) addFiles(e.dataTransfer.files); });

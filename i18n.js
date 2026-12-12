@@ -3,7 +3,7 @@ window.I18N = {
   en: {
     title: 'PDF Tools',
     lead: 'Make scanned PDFs smaller and put every page on A4.\nEverything runs in this browser: your files are never uploaded.',
-    drop: 'Drop PDF files here', dropSub: 'or click to choose (several at once is fine)',
+    drop: 'Drop PDF files here', dropSub: 'or click to choose (several at once is fine)', addMore: '+ Add more files',
     size: 'Page size', keep: 'Keep original',
     compress: 'Compression', qStd: 'Standard', qSmall: 'Smaller', qOff: 'Off',
     gray: 'Black and white (smaller)',
@@ -20,7 +20,7 @@ window.I18N = {
   ko: {
     title: 'PDF 도구',
     lead: '스캔한 PDF 를 줄이고 모든 쪽을 A4 크기로 맞춥니다.\n모든 처리는 이 브라우저 안에서 하며 파일을 어디에도 올리지 않습니다.',
-    drop: 'PDF 파일을 여기에 끌어다 놓으세요', dropSub: '또는 눌러서 고르세요(여러 개를 한 번에 골라도 됩니다)',
+    drop: 'PDF 파일을 여기에 끌어다 놓으세요', dropSub: '또는 눌러서 고르세요(여러 개를 한 번에 골라도 됩니다)', addMore: '+ 파일 더 넣기',
     size: '쪽 크기', keep: '원래 크기',
     compress: '압축', qStd: '보통', qSmall: '더 작게', qOff: '안 함',
     gray: '흑백으로(더 작아집니다)',
@@ -37,7 +37,7 @@ window.I18N = {
   zh: {
     title: 'PDF 工具',
     lead: '压缩扫描版 PDF，并把每一页调整为 A4 大小。\n所有处理都在本浏览器内完成，文件不会上传到任何地方。',
-    drop: '把 PDF 文件拖到这里', dropSub: '或点击选择（可以一次选多个）',
+    drop: '把 PDF 文件拖到这里', dropSub: '或点击选择（可以一次选多个）', addMore: '+ 添加更多文件',
     size: '页面大小', keep: '保持原样',
     compress: '压缩', qStd: '标准', qSmall: '更小', qOff: '不压缩',
     gray: '黑白（更小）',

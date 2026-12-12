@@ -1,5 +1,5 @@
 // Caches the app so it opens and works offline. All processing happens in the browser.
-const CACHE = 'pt-v1';
+const CACHE = 'pt-v2';
 const FILES = ['./', 'index.html', 'app.js', 'i18n.js', 'manifest.webmanifest',
   'vendor/pdf.min.mjs', 'vendor/pdf.worker.min.mjs', 'vendor/pdf-lib.esm.min.js',
   'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
