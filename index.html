@@ -65,23 +65,57 @@
     .seg button.on { background: var(--accent-soft); color: var(--accent-press); font-weight: 600; }
     .check { display: flex; align-items: center; gap: 8px; font-size: 14px; }
     .hint { grid-column: 1 / -1; color: var(--faint); font-size: 13px; white-space: pre-line; }
-    @media (max-width: 480px) { .opts { grid-template-columns: 1fr; gap: 6px; } .opts label.k { margin-top: 6px; } }
+    @media (max-width: 480px) { .opts { grid-template-columns: 1fr; gap: 6px; } .opts label.k { margin-top: 6px; } .opts > span:empty { display: none; } .opts .sub { margin-top: 0; } }
     .btn { font: inherit; font-weight: 600; border: 0; border-radius: 12px; padding: 12px 22px; background: var(--accent); color: #fff; cursor: pointer; width: 100%; }
     .btn:active { background: var(--accent-press); }
     .btn:disabled { opacity: .5; cursor: default; }
-    #list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    #list li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+    .rows { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .rows li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
       display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
-    #list .name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    #list .info { grid-column: 1; color: var(--subtext); font-size: 13px; }
-    #list .info.err { color: var(--danger); }
-    #list .info b { color: var(--ok); }
-    #list .act { grid-row: 1 / span 2; grid-column: 2; display: flex; gap: 6px; }
-    #list a.dl { font-size: 14px; font-weight: 600; color: #fff; background: var(--accent); border-radius: 10px; padding: 6px 12px; text-decoration: none; }
-    #list .x { font-size: 13px; color: var(--faint); background: none; border: 0; cursor: pointer; }
+    .rows .name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rows .info { grid-column: 1; color: var(--subtext); font-size: 13px; }
+    .rows .info.err { color: var(--danger); }
+    .rows .info b { color: var(--ok); }
+    .rows .note { color: var(--danger); }
+    .rows .act { grid-row: 1 / span 2; grid-column: 2; display: flex; gap: 6px; align-items: center; }
+    .rows .links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .rows a.dl { font-size: 14px; font-weight: 600; color: #fff; background: var(--accent); border-radius: 10px; padding: 6px 12px; text-decoration: none; }
+    .rows .x { font-size: 13px; color: var(--faint); background: none; border: 0; cursor: pointer; }
     progress { grid-column: 1 / -1; width: 100%; height: 6px; accent-color: var(--accent); }
     #all { margin-top: 10px; }
+    #out { margin-top: 12px; }
     #zone:not(.has) #list { display: none; }
+    #zone.one #list li:not(.err) { display: none; }
+    #zone.one #list { gap: 0; }
+    #zone.one #list li.err { margin-bottom: 8px; }
+    .opts input[type=number], .opts input[type=text] { font: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 10px;
+      padding: 6px 10px; background: var(--surface); color: var(--text); }
+    .opts input[type=number] { width: 6.5em; }
+    .opts input[type=text] { width: 100%; max-width: 280px; }
+    .opts .row { align-items: center; font-size: 14px; }
+    .opts .sub { color: var(--faint); font-size: 13px; margin-top: -4px; }
+    .opts .sep { grid-column: 1 / -1; border: 0; border-top: 1px solid var(--line); margin: 2px 0; }
+    /* page grid */
+    .gbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+    .gbar span { color: var(--subtext); font-size: 14px; margin-right: auto; }
+    .btn2.sm { font-size: 13px; padding: 4px 10px; }
+    #grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+    .cell { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 6px 6px 2px; cursor: grab;
+      user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    .cell .th { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; overflow: hidden;
+      background: var(--sunken); border-radius: 6px; }
+    .cell img { max-width: 100%; max-height: 100%; box-shadow: 0 0 0 1px var(--line); pointer-events: none; transition: transform .15s; }
+    .cell img:not([src]) { visibility: hidden; }
+    .cell .fn { font-size: 12px; color: var(--subtext); margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cell .meta { display: flex; align-items: center; font-size: 13px; }
+    .cell .no { flex: 1; font-weight: 600; }
+    .cell button { flex: none; border: 0; background: none; color: var(--subtext); font-size: 15px; width: 28px; height: 28px;
+      border-radius: 6px; cursor: pointer; }
+    .cell button:hover { background: var(--sunken); color: var(--text); }
+    .cell.ph { opacity: .3; }
+    .cell.ghost { position: fixed; z-index: 10; pointer-events: none; box-shadow: 0 8px 24px rgba(0,0,0,.25); opacity: .95; }
+    .ghint { color: var(--faint); font-size: 13px; margin-top: 8px; }
+    body.busy .opts, body.busy #gridWrap { pointer-events: none; opacity: .6; }
     footer { margin-top: 26px; color: var(--faint); font-size: 13px; text-align: center; white-space: pre-line; }
     footer a { color: inherit; }
   </style>
@@ -98,30 +132,60 @@
   <p class="lead" data-t="lead"></p>
 
   <div id="zone">
-    <ul id="list"></ul>
+    <ul id="list" class="rows"></ul>
+    <div id="gridWrap" class="hidden">
+      <div class="gbar"><span id="gInfo"></span>
+        <button class="btn2 sm" id="sortName" type="button" data-t="sortName"></button>
+        <button class="btn2 sm" id="sortDate" type="button" data-t="sortDate"></button></div>
+      <ol id="grid"></ol>
+      <p class="ghint" data-t="gridHint"></p>
+    </div>
     <label id="drop" for="file">
       <strong data-t="drop"></strong>
       <span data-t="dropSub"></span>
       <em data-t="addMore"></em>
     </label>
   </div>
-  <input id="file" type="file" accept="application/pdf,.pdf" multiple>
+  <input id="file" type="file" accept="application/pdf,.pdf,image/*,.heic,.heif" multiple>
 
   <div class="opts">
+    <label class="k" data-t="output"></label>
+    <div class="seg" id="optMode">
+      <button data-v="one" data-t="modeOne"></button><button data-v="sep" data-t="modeSep"></button>
+    </div>
+    <hr class="sep">
     <label class="k" data-t="size"></label>
     <div class="seg" id="optSize">
       <button data-v="a4">A4</button><button data-v="letter">US Letter</button><button data-v="keep" data-t="keep"></button>
     </div>
+    <label class="k rowFit" data-t="fit"></label>
+    <div class="seg rowFit" id="optFit">
+      <button data-v="fit" data-t="fitFit"></button><button data-v="fill" data-t="fitFill"></button>
+    </div>
+    <hr class="sep">
     <label class="k" data-t="compress"></label>
     <div class="seg" id="optQ">
-      <button data-v="std" data-t="qStd"></button><button data-v="small" data-t="qSmall"></button><button data-v="off" data-t="qOff"></button>
+      <button data-v="std" data-t="qStd"></button><button data-v="small" data-t="qSmall"></button><button data-v="orig" data-t="qOrig"></button>
     </div>
-    <span></span>
-    <label class="check"><input type="checkbox" id="optGray"> <span data-t="gray"></span></label>
+    <span></span><p class="sub" id="qHint"></p>
+    <span class="rowGray"></span>
+    <label class="check rowGray"><input type="checkbox" id="optGray"> <span data-t="gray"></span></label>
+    <label class="k" for="optTarget" data-t="target"></label>
+    <div class="row"><span data-t="targetPre"></span> <input id="optTarget" type="number" inputmode="decimal" min="0.1" step="0.1" data-tp="noLimit"> <span>MB</span></div>
+    <hr class="sep">
+    <label class="k" data-t="split"></label>
+    <div class="seg" id="optSplit">
+      <button data-v="none" data-t="splitNone"></button><button data-v="range" data-t="splitRange"></button><button data-v="size" data-t="splitSize"></button>
+    </div>
+    <span class="rowRange"></span>
+    <div class="row rowRange"><input id="optRanges" type="text" inputmode="numeric" placeholder="1-10, 11-20, 21-" aria-label="Page ranges"></div>
+    <span class="rowSplitMB"></span>
+    <div class="row rowSplitMB"><span data-t="splitSizePre"></span> <input id="optSplitMB" type="number" inputmode="decimal" min="0.1" step="0.1"> <span>MB</span></div>
     <p class="hint" data-t="hint"></p>
   </div>
 
   <button class="btn" id="go" disabled data-t="go"></button>
+  <ul id="out" class="rows hidden"></ul>
   <button class="btn2 hidden" id="all" data-t="all"></button>
 
   <footer><span data-t="foot"></span>
